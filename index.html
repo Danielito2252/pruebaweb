@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11 Meses Contigo ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #fde2e4, #fff1f2);
+      overflow-x: hidden;
+      text-align: center;
+    }
+
+    .container {
+      padding: 30px 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    h1 {
+      color: #c9184a;
+      margin-bottom: 10px;
+    }
+
+    .message {
+      font-size: 1.3rem;
+      color: #4b2c36;
+      min-height: 120px;
+      margin-bottom: 30px;
+    }
+
+    .gallery {
+      display: flex;
+      overflow-x: auto;
+      gap: 15px;
+      padding-bottom: 20px;
+    }
+
+    .gallery img {
+      width: 250px;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      flex-shrink: 0;
+    }
+
+    .final {
+      margin-top: 30px;
+      font-size: 2.2rem;
+      color: #e63946;
+      font-weight: bold;
+      opacity: 0;
+      animation: appear 2s ease forwards;
+      animation-delay: 10s;
+      text-shadow: 0 0 10px #ffb3c1;
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 12px 25px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 25px;
+      background: #e63946;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    button:hover {
+      background: #c9184a;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Felices 11 meses, mi amor ❤️</h1>
+    <div id="text" class="message"></div>
+
+    <button onclick="playMusic()">Reproducir nuestra canción 🎵</button>
+
+    <h2 style="margin-top:40px; color:#c9184a;">Nuestros momentos 💕</h2>
+
+    <div class="gallery">
+      <img src="foto1.jpg">
+      <img src="foto2.jpg">
+      <img src="foto3.jpg">
+      <img src="foto4.jpg">
+    </div>
+
+    <div class="final">Te amo con todo mi corazón ❤️</div>
+  </div>
+
+  <audio id="music" src="musica.mp3"></audio>
+
+  <script>
+    const text =
+      "Hoy cumplimos 11 meses juntos, y no puedo evitar sonreír al pensar en todo lo que hemos vivido. 💕\n\n" +
+      "Gracias por tu amor, tu apoyo y por hacer mis días más felices. Cada momento contigo es especial. ✨\n\n" +
+      "Este pequeño detalle es solo una muestra de lo mucho que te amo.";
+
+    let i = 0;
+    const speed = 45;
+    const textElement = document.getElementById("text");
+
+    function typeWriter() {
+      if (i < text.length) {
+        textElement.innerHTML += text.charAt(i) === "\n" ? "<br>" : text.charAt(i);
+        i++;
+        setTimeout(typeWriter, speed);
+      }
+    }
+
+    typeWriter();
+
+    function playMusic() {
+      document.getElementById("music").play();
+    }
+  </script>
+
+</body>
+</html>
